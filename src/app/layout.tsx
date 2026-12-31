@@ -7,6 +7,15 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variabl
 const description =
   "SkoolBox drafts lesson notes, lesson plans, tests and quizzes on a teacher's own laptop, even without internet. The teacher checks and prints.";
 
+// The picture shown when the link is shared. WhatsApp wants a JPG or PNG under about 300 KB.
+const shareImage = {
+  url: "/skoolbox-share.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "SkoolBox. Plan your lessons. Keep your evenings. Two stacks of coloured paper on a navy background.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://skoolbox.xyz"),
   title: "SkoolBox: lesson notes, plans and tests for teachers",
@@ -22,9 +31,9 @@ export const metadata: Metadata = {
     url: "https://skoolbox.xyz",
     siteName: "SkoolBox",
     type: "website",
-    images: ["/art/teacher.webp"],
+    images: [shareImage],
   },
-  twitter: { card: "summary", title: "SkoolBox", description },
+  twitter: { card: "summary_large_image", title: "SkoolBox: plan your lessons, keep your evenings", description, images: [shareImage] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
