@@ -16,7 +16,7 @@ const nav = [
 
 const faqs = [
   ["Does it really work without internet?", "Yes. Once it is installed, SkoolBox does all its writing on your own laptop. You only need internet to download it, and a colleague can also give it to you on a flash drive."],
-  ["What laptop do I need?", "A Windows laptop. Older machines work more slowly. On our test laptop a five-question quiz takes about a minute and a full lesson note takes a few minutes."],
+  ["What laptop do I need?", "A Windows laptop. Older machines work more slowly. On our test laptop a five-question quiz takes about a minute and a full lesson note can take 10 minutes or more."],
   ["Can it make mistakes?", "Yes, and we would rather say so. That is why every document starts as Not checked, and stays that way on paper until you have read it and corrected what needs correcting."],
   ["Which classes is it for?", "Nursery 1 to SS3. You choose the class, the subject and the topic."],
   ["Do pupils use it?", "No. This version is for teachers and head teachers only."],
