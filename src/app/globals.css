@@ -2,144 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Storybook type system — Outfit (rounded geometric display) + Nunito (warm,
-   friendly body). Both have soft, approachable terminals that suit a playful
-   yet credible education brand. */
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap");
-
-:root {
-  --font-display: "Outfit", system-ui, sans-serif;
-  --font-sans: "Nunito", system-ui, sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  font-family: var(--font-sans);
-  background: #f6f5ff;
-  color: #1e1b33;
+  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-[1280px] px-6 md:px-10;
-  }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  word-spacing: 0.07em;
+}
 
-  /* Chunky, rounded "pill" buttons with a hard sticker offset that collapses
-     on press — playful but still tappable and accessible. */
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-primary px-7 py-3.5 text-sm font-extrabold tracking-tight text-white shadow-sticker-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sticker active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30;
-  }
+p {
+  text-wrap: pretty;
+}
 
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-secondary px-7 py-3.5 text-sm font-extrabold tracking-tight text-white shadow-sticker-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sticker active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus:outline-none focus-visible:ring-4 focus-visible:ring-secondary/30;
-  }
+:focus-visible {
+  outline: 3px solid #5b93d6;
+  outline-offset: 3px;
+}
 
-  .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-ink px-7 py-3.5 text-sm font-extrabold tracking-tight text-cream-50 shadow-sticker-sm transition-all duration-150 hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
-  }
+::selection {
+  background: #a9cbf1;
+  color: #14284b;
+}
 
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-white px-8 py-3.5 text-sm font-extrabold tracking-tight text-ink shadow-sticker-sm transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sticker active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
-  }
+summary::-webkit-details-marker {
+  display: none;
+}
 
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-ink-muted transition hover:text-ink;
+/* Papers slide up from behind the ledge once, then stay still. */
+@keyframes stand {
+  from {
+    transform: translateY(100%) rotate(0deg);
   }
+}
 
-  /* Sticker-style eyebrow badge — small rounded chip with a doodle feel. */
-  .eyebrow {
-    @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 text-[12px] font-extrabold uppercase tracking-[0.14em] text-ink sm:text-[13px];
-  }
+.paper {
+  /* --show is how much of the sheet stands above the tray at rest. */
+  transform: translateY(calc(100% - var(--show, 160px))) rotate(var(--tilt, 0deg));
+  transform-origin: 50% 50%;
+  animation: stand 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--delay, 0s);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
 
-  .display {
-    @apply font-[--font-display] font-extrabold tracking-[-0.02em] leading-[1.02] text-ink;
-  }
+.paper:hover,
+.paper:focus-visible {
+  transform: translateY(0) rotate(0deg);
+  z-index: 10;
+}
 
-  .section {
-    @apply py-28 md:py-36;
-  }
+/* Hides the part of each sheet that is inside the tray, and nothing above it. */
+.paper-tray {
+  clip-path: inset(-120px -120px 0);
+}
 
-  .card-zenda {
-    @apply rounded-[24px] bg-cream-50 p-8 shadow-card md:p-10;
-  }
-
-  /* Storybook "sticker" card — bold ink outline + hard offset shadow. */
-  .sticker-card {
-    @apply rounded-[28px] border-2 border-ink bg-white shadow-sticker;
-  }
-
-  /* Hand-drawn marker highlight behind a word/phrase. Wrap inline text. */
-  .marker {
-    @apply relative inline-block;
-  }
-  .marker > span {
-    @apply relative z-10;
-  }
-  .marker::after {
-    content: "";
-    @apply absolute inset-x-[-4px] bottom-[0.08em] -z-0 h-[0.5em] -rotate-1 rounded-[4px] bg-sun/70;
-  }
-
-  .input {
-    @apply w-full rounded-[14px] bg-white border-2 border-ink/15 px-4 py-3.5 text-[15px] font-medium text-ink placeholder:text-ink/35 transition focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15;
-  }
-
-  .marquee-mask {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 10%,
-      black 90%,
-      transparent
-    );
-  }
-
-  .anime-reveal > * {
+@keyframes swap {
+  from {
     opacity: 0;
-    will-change: transform, opacity;
-  }
-
-  .marquee-mask-y {
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      black 12%,
-      black 88%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      black 12%,
-      black 88%,
-      transparent
-    );
+    transform: translateY(10px);
   }
 }
 
-@layer utilities {
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
+.swap {
+  animation: swap 0.35s ease-out;
 }
 
-/* Respect users who prefer reduced motion: pause looping decorative animations
-   and shorten transitions so nothing jitters. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  html {
     scroll-behavior: auto !important;
+  }
+  .paper,
+  .swap {
+    animation: none;
+    transition: none;
   }
 }
